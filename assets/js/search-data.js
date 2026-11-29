@@ -319,6 +319,11 @@ ninja.data = [{
           description: "Sharing is caring :)",
           section: "Posts_diary",handler: () => {
               window.location.href = "/blog/2026/cheers-to-the-ones-you-got/";
+            },},{id: "posts_diary-what-makes-a-life-rich",
+          title: 'What makes a life rich?',
+          description: "So much is happening!",
+          section: "Posts_diary",handler: () => {
+              window.location.href = "/blog/2026/rich-world/";
             },},{id: "projects-arc-agi-3-with-language-and-without",
           title: 'ARC-AGI-3 with Language and Without',
           description: "Is logical reasoning even possible without massive priors?",
