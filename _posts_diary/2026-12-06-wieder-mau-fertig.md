@@ -13,4 +13,6 @@ Been to Zurich once before and just buses there before once again coming (with t
 
 Sometimes it is just time to do it. Getting reborn like Doctor Who. Oh well... It doesn't get easier, but here we go.
 
+Actually. I thought about this a bit more, and I thought I will make my friend Max a bit happier with the wording. I think moving to another country is like a sparse autoencoder. You gotta leave a lot behind, but somehow the life you build up once you expand up again resembles a lot what it was like before. And yes Max, I have absolutely lost my mind. At least 3 times this year.
+
 Michal
