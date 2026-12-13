@@ -174,6 +174,11 @@ ninja.data = [{
           description: "My thesis about the near future.",
           section: "Posts_blog",handler: () => {
               window.location.href = "/blog/2026/the-5th-dawn/";
+            },},{id: "posts_blog-the-new-world-order",
+          title: 'The New World Order',
+          description: "Why AI actually does not matter for work.",
+          section: "Posts_blog",handler: () => {
+              window.location.href = "/blog/2026/we-live-in-a-society/";
             },},{id: "posts_diary-domov-číslo-čtyři",
           title: 'Domov číslo čtyři',
           description: "A kde žiju teď? A s kým?",
