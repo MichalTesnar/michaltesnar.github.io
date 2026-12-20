@@ -142,8 +142,7 @@ disqus_shortname: al-folio # put your disqus shortname
 
 newsletter:
   enabled: true
-  endpoint: cmilobvxj2tsl2a0irayytsq3 # your loops endpoint (e.g., https://app.loops.so/api/newsletter-form/YOUR-ENDPOINT)
-  # https://loops.so/docs/forms/custom-form
+  # signups go to likes/server.py on fly.io (see _includes/newsletter.liquid)
 
 # -----------------------------------------------------------------------------
 # Collections
