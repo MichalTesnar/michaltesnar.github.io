@@ -3,6 +3,7 @@ layout: post
 title: Gratitude
 date: 2026-12-20 12:00:00
 description: Over and out...
+likes: true
 ---
 
 Through pain we become more human. Coming to Zürich was hard, from the start to the finish. Starting with little money, I was ashamed of where I lived, and I compared myself to others. Through exams and internships, I struggled to prove myself in competitive environments. Moving here was also a statement about being a permanent expat: the Netherlands was not just a fun gig, it is a lifestyle that I want to live long-term, and my family felt it. To move here, I had to go further from people I loved, and even people who stayed in contact with me changed and drifted away over time.

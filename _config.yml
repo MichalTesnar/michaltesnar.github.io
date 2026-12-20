@@ -191,6 +191,7 @@ kramdown:
 include: ["_pages", "_scripts"]
 exclude:
   - bin/
+  - likes/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
   - Dockerfile

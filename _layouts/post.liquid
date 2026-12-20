@@ -41,6 +41,84 @@ layout: default
     </div>
   </article>
 
+  {% if page.likes %}
+    <div class="like-row">
+      <button id="like-btn" class="like-btn" aria-label="Like this post" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M12 20.5l-1.3-1.2C5.6 14.7 2.5 11.9 2.5 8.4 2.5 5.6 4.7 3.5 7.4 3.5c1.6 0 3.1.7 4.1 1.9 1-1.2 2.5-1.9 4.1-1.9 2.8 0 4.9 2.1 4.9 4.9 0 3.5-3.1 6.3-8.2 10.9L12 20.5z"/>
+        </svg>
+      </button>
+      <span id="like-count" class="like-count"></span>
+    </div>
+    <style>
+      .like-row {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 1.5rem 0;
+      }
+      .like-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--global-divider-color);
+        background: none;
+        color: var(--global-text-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+      }
+      .like-btn svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+      .like-btn:hover {
+        border-color: #e0245e;
+        color: #e0245e;
+      }
+      .like-btn.liked {
+        color: #e0245e;
+        border-color: #e0245e;
+        cursor: default;
+      }
+      .like-btn.liked svg {
+        fill: currentColor;
+      }
+      .like-count {
+        font-size: 0.9rem;
+        color: var(--global-text-color-light);
+      }
+    </style>
+    <script>
+      // Like counter: likes/ in this repo, deployed on fly.io; one like per IP per post.
+      (() => {
+        const api = 'https://michaltesnar-likes.fly.dev/likes?url=' + encodeURIComponent('{{ page.url | absolute_url }}');
+        const btn = document.getElementById('like-btn'),
+          count = document.getElementById('like-count');
+        const show = ({ count: n, liked }) => {
+          count.textContent = n > 0 ? n : '';
+          btn.classList.toggle('liked', liked);
+          btn.setAttribute('aria-pressed', String(liked));
+          btn.disabled = liked;
+        };
+        fetch(api)
+          .then((r) => r.json())
+          .then(show)
+          .catch(() => {});
+        btn.addEventListener('click', () => {
+          show({ count: Number(count.textContent || 0) + 1, liked: true });
+          fetch(api, { method: 'POST' })
+            .then((r) => r.json())
+            .then(show)
+            .catch(() => {});
+        });
+      })();
+    </script>
+  {% endif %}
+
   {% if page.citation %}
     {% include citation.liquid %}
   {% endif %}
