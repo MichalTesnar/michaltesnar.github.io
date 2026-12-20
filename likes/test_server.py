@@ -30,6 +30,9 @@ assert call(POST, "POST") == (200, {"count": 1, "liked": True})
 assert call(POST, "POST") == (200, {"count": 1, "liked": True})  # same IP: no double like
 assert call(POST, "POST", ip="2.2.2.2") == (200, {"count": 2, "liked": True})
 assert call(POST, ip="3.3.3.3") == (200, {"count": 2, "liked": False})
+assert call(POST, "DELETE", ip="3.3.3.3") == (200, {"count": 2, "liked": False})  # can't unlike others
+assert call(POST, "DELETE") == (200, {"count": 1, "liked": False})
+assert call(POST, "POST") == (200, {"count": 2, "liked": True})  # like again after unlike
 assert call("https://evil.example/blog/2026/x/", "POST")[0] == 400
 assert call("https://michaltesnar.github.io/blog/2026/gratitude/?x=1", "POST")[0] == 400
 print("ok")

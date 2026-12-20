@@ -82,7 +82,6 @@ layout: default
       .like-btn.liked {
         color: #e0245e;
         border-color: #e0245e;
-        cursor: default;
       }
       .like-btn.liked svg {
         fill: currentColor;
@@ -93,7 +92,7 @@ layout: default
       }
     </style>
     <script>
-      // Like counter: likes/ in this repo, deployed on fly.io; one like per IP per post.
+      // Like counter: likes/ in this repo, deployed on fly.io; one like per IP per post, click again to unlike.
       (() => {
         const api = 'https://michaltesnar-likes.fly.dev/likes?url=' + encodeURIComponent('{{ page.url | absolute_url }}');
         const btn = document.getElementById('like-btn'),
@@ -102,15 +101,15 @@ layout: default
           count.textContent = n > 0 ? n : '';
           btn.classList.toggle('liked', liked);
           btn.setAttribute('aria-pressed', String(liked));
-          btn.disabled = liked;
         };
         fetch(api)
           .then((r) => r.json())
           .then(show)
           .catch(() => {});
         btn.addEventListener('click', () => {
-          show({ count: Number(count.textContent || 0) + 1, liked: true });
-          fetch(api, { method: 'POST' })
+          const liked = btn.classList.contains('liked');
+          show({ count: Number(count.textContent || 0) + (liked ? -1 : 1), liked: !liked });
+          fetch(api, { method: liked ? 'DELETE' : 'POST' })
             .then((r) => r.json())
             .then(show)
             .catch(() => {});

@@ -2,6 +2,7 @@
 
 GET  /likes?url=<post url>  -> {"count": n, "liked": bool}
 POST /likes?url=<post url>  -> adds this IP's like (idempotent), same reply
+DELETE /likes?url=<post url> -> removes this IP's like, same reply
 IPs are stored only as salted SHA-256 hashes; the salt lives in the DB.
 """
 
@@ -36,18 +37,19 @@ SALT = db.execute("select v from meta where k = 'salt'").fetchone()[0]
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, code, body):
-        data = json.dumps(body).encode()
+        data = b"" if body is None else json.dumps(body).encode()
         self.send_response(code)
         origin = self.headers.get("Origin")
         if origin in ORIGINS:
             self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE")
         self.send_header("Vary", "Origin")
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
 
-    def handle_likes(self, add):
+    def handle_likes(self, action):
         parsed = urlparse(self.path)
         url = parse_qs(parsed.query).get("url", [""])[0]
         if parsed.path != "/likes" or not POST_URL.match(url):
@@ -55,18 +57,26 @@ class Handler(BaseHTTPRequestHandler):
         ip = self.headers.get("Fly-Client-IP") or self.client_address[0]  # set by Fly's proxy
         voter = hashlib.sha256(f"{SALT}:{ip}".encode()).hexdigest()
         with lock:
-            if add:
+            if action == "like":
                 db.execute("insert or ignore into likes (url, voter) values (?, ?)", (url, voter))
-                db.commit()
+            elif action == "unlike":
+                db.execute("delete from likes where url = ? and voter = ?", (url, voter))
+            db.commit()
             count = db.execute("select count(*) from likes where url = ?", (url,)).fetchone()[0]
             liked = db.execute("select 1 from likes where url = ? and voter = ?", (url, voter)).fetchone()
         self.reply(200, {"count": count, "liked": bool(liked)})
 
     def do_GET(self):
-        self.handle_likes(add=False)
+        self.handle_likes(None)
 
     def do_POST(self):
-        self.handle_likes(add=True)
+        self.handle_likes("like")
+
+    def do_DELETE(self):
+        self.handle_likes("unlike")
+
+    def do_OPTIONS(self):  # CORS preflight for DELETE
+        self.reply(204, None)
 
     def log_message(self, *args):  # don't log IPs
         pass
