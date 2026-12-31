@@ -24,10 +24,10 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Hello, welcome! Here you can find all about what I do and what I think. This means my CV, projects I work(ed) on, but more importantly weekly blog posts about my life and opinion articles about what I am thinking.
+Hello, welcome! Here you can find all about what I do and what I think. This means my CV, projects I work(ed) on, but more importantly weekly blog posts about my life and opinion articles.
 
-I am currently a master student of Data Science at ETH Zürich, and I also live in the Zürich area in Switzerland. I am super curious about where the world is going and how to live a meaningful life in it.
-
-PS: To stay authentic I decided to stop using autocorrect/AI to write my texts. Super happy if you report typos to me :)
+I am currently a master student of Data Science at ETH Zürich, currently visiting the NUS in Singpore. I am super curious about where the world is going and how to live a meaningful life in it.
 
 Disclaimer: Anything written on this page are just my own opinions, and does not represent opinions of any of my past, current or future employers.
+
+PS: To stay authentic I decided to stop using autocorrect/AI to write my texts. Super happy if you report typos to me :)
